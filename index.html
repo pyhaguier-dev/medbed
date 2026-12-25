@@ -1,0 +1,809 @@
+    <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Med bed</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000000;
+    font-family:Tahoma, Arial, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#sphere{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+/* Full-width GPU-composited colored bar */
+.sphereRow{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100vw;
+    white-space:nowrap;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Inner container providing safe 16px left/right margins */
+.sphereTrack{
+    position:relative;
+    width:calc(100vw - 32px);
+    height:100%;
+    margin:0 16px;
+}
+
+/* Harmonious jewel-toned text box holding glowing spectral text/glyphs */
+.sphereText{
+    position:absolute;
+    top:50%;
+    padding:1px 10px;
+    font-weight:bold;
+    letter-spacing:1.2px;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow: 0 0 7px currentColor;
+}
+
+/* 7.83 Hz upward white photonic shimmer overlay */
+#schumannFlash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    will-change: opacity;
+}
+
+#progToast {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(0, 0, 0, 0.88);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 0 8px currentColor;
+    white-space: nowrap;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="sphere"></div>
+
+<div id="schumannFlash"></div>
+<div id="progToast"></div>
+
+<script>
+// ======================================
+// 1. YOUR CUSTOM TEXT / AFFIRMATIONS
+// ======================================
+const numbers = ["This morphic field, is primarily designed to support whole-body regeneration, repair,","recovery and biological rejuvenation.","Rather than treating the body as a collection of isolated parts,","the field works from a continuously updated picture of the person","as one interconnected biological system.","Its direction is straightforward: identify where function, structure,","resilience or regulation have moved away from","the person’s most coherent physiological state,","then support movement toward a more integrated and self-sustaining configuration.","The source architecture describes this as a closed loop:","state is read, interpreted,compared with an individualized target,","acted upon, re-read and corrected again.","In practical terms,","the target is coordinated restoration across molecular repair,","cellular function, tissue quality, organ performance,","circulation, nervous-system regulation, endocrine coordination,","immune calibration and metabolic reserve.","The aim is not simply to stimulate repair,","but to organize it in the right sequence and depth,","with enough feedback for the body to","progressively maintain the new state itself.","The first level concerns mapping and prioritization.","The morphic field builds a biological “digital twin,”","a dynamic representation of what is happening across tissues","and systems rather than a static snapshot.","In morphic form, this becomes an adaptive informational map that","distinguishes present state from","desired functional direction and","identifies which processes should be addressed first.","Structural tissues, muscles, fascia, bone, joints,","blood vessels, lymphatic flow, organs, endocrine axes,","neural circuits and metabolic networks are considered","according to their own role and their dependencies.","Tissue reconstruction, for example,","depends on circulation and oxygen delivery;","cellular proliferation depends on energy availability","and genomic integrity;","neurological recovery depends on neurons,","glia, myelin, blood flow and stable ion regulation.","The field therefore follows causal order instead of","pushing every process simultaneously.","It also distinguishes primary dysfunction from","compensation: tension, rigidity or","an altered metabolic response may sometimes be protecting against","another instability.","The architecture is designed to recognize that relationship","before removing the compensation,","making the field highly individualized even when two people appear","to have the same surface-level problem.","At the mechanistic level,","the field reproduces the source system’s sensor–estimator–controller–actuator logic","in morphic form.","The sensor layer corresponds to continuous reading of functional state:","bioelectric organization, tissue tension, circulation,","oxygenation, metabolic demand,","autonomic tone, neural excitability, inflammatory activity,","cellular stress and structural integrity.","The estimator interprets how these observations relate","and locates the dominant bottleneck.","The controller then selects the smallest useful correction that","can move the system toward the target without destabilizing another subsystem.","The actuator layer carries the combined informational signatures of electromagnetic modulation,","bioelectric regulation, photobiomodulation, acoustic or mechanical stimulation,","thermal regulation and localized regenerative signaling contained in the source design.","These channels operate as one coordinated multi-input system","rather than as isolated effects.","After a change begins, the response is read again:","if perfusion improves but tissue stress rises,","the strategy changes; if repair progresses but metabolic reserve drops,","regeneration slows; if a pathway has reached its useful endpoint,","the system stops driving it merely because it can.","This feedback logic is central to the field.","Subjectively, the earliest changes may be perceived less","as one dramatic event and more as","a growing sense that the body is entering a more organized recovery state.","Possible experiences include deeper relaxation, greater warmth or circulation,","reduced background tension, easier transition into restorative sleep,","a calmer nervous system, improved physical integration or","a stronger recovery response after exertion.","Because the architecture works hierarchically,","different phases may feel different.","An initial phase may emphasize stabilization: autonomic regulation,","energy conservation, circulation, fluid balance and","reduction of unnecessary physiological load.","A later phase may feel more restorative as tissue quality,","muscular function, mobility, vitality or resilience become more prominent themes.","The field does not assume that every layer should change at the same speed.","Neural adaptation, extracellular-matrix remodeling, mitochondrial recovery,","tissue regeneration and endocrine recalibration operate on different time scales","in the source architecture, and the morphic design preserves that distinction.","The intended progression is therefore stabilization first,","repair second, then consolidation so the resulting state becomes increasingly self-maintaining.","Deeper within the field","addresses the cellular infrastructure that","determines whether regeneration can be sustained,","then connects that infrastructure to organ-level function.","Genomic integrity is approached by","matching damage with appropriate repair rather","than issuing a generic “DNA repair” command.","Proteostasis includes protein folding, chaperone support,","ubiquitin–proteasome activity and autophagy–lysosome flux;","mitochondrial regulation joins ATP production,","respiratory efficiency, membrane potential, redox balance and mitophagy.","Stem and progenitor cells are considered together with their niche,","circulation, extracellular matrix and differentiation context,","so regeneration is not equated with uncontrolled proliferation.","The matrix itself is treated as a regulatory environment in which collagen organization,","elastin, cross-linking, stiffness and mechanotransduction influence cell behavior.","These cellular layers then feed into the major systems:","neural work integrates excitability, glial support,","myelin, autonomic regulation and plasticity; cardiovascular work connects endothelial function,","vessel compliance, microcirculation and oxygen delivery;","pulmonary, renal and hepatic work coordinate ventilation and perfusion,","filtration and transport, metabolism and tissue turnover.","Immune activity is organized around response,","clearance and resolution rather than indiscriminate activation,","while endocrine and metabolic networks are","treated as feedback systems rather than isolated values.","The goal is to prevent apparent improvement in one area from","being purchased through excessive compensation elsewhere,","so molecular repair, tissue organization, organ performance and","systemic reserve move in the same direction.","The field is also designed to adapt progressively to ordinary life rather","than functioning only as an intense repair event.","The source architecture distinguishes mapping, stabilization, intervention,","consolidation and validation, and this morphic version preserves those phases.","During rest or sleep, emphasis can naturally shift toward autonomic recovery,","metabolic replenishment, protein turnover,","tissue maintenance and consolidation of neural or structural changes.","During activity, priority can move toward circulation,","energy distribution, neuromuscular coordination and","protection of tissues under load.","Recovery is not considered complete merely because","a system looks normal at rest; reserve capacity also matters.","A restored system should tolerate ordinary demand and","return efficiently toward baseline afterward.","As progress occurs, priorities are recalculated:","a region that initially required strong support may later need only maintenance,","freeing the architecture to address another bottleneck.","This prevents redundant work and supports a natural progression from stabilization to repair,","from repair to maturation and from maturation to autonomous maintenance.","A major part of this field design is proportionality and self-regulation.","Every process in the source architecture is constrained by metabolic resources,","tissue tolerance, uncertainty and reversibility, so stronger is not automatically better.","Effective intensity is the amount of influence that","produces the desired directional change","while preserving stability and recovery capacity.","Where informational confidence is low, the architecture favors observation,","stabilization and reversible adjustments;","where the response is coherent and well integrated,","deeper remodeling can proceed.","The model also contains rollback logic: if a new state produces instability,","excessive energetic demand, unwanted cross-system compensation or poor integration,","the system can reduce gain and return attention to the previous stable configuration.","Similar safeguards apply to inflammation, vascular growth, cellular turnover,","neural plasticity and extracellular-matrix remodeling.","The objective is not to suppress protective responses indiscriminately,","because some are necessary stages of repair, but to","help each phase complete its role and transition appropriately to the next.","Adaptability, safety and regenerative power therefore operate","as parts of the same closed-loop architecture.","Taken as a whole,","it is designed as a morphic representation of a full-body regenerative platform:","one that reads before it acts, prioritizes before it amplifies,","coordinates before it remodels and verifies before it consolidates.","Its primary aim remains whole-body repair,","stronger functional reserve, more coherent regulation and biological rejuvenation.","Molecular repair matters because cells need stable instructions;","mitochondrial function matters because repair requires energy;","circulation matters because tissues need oxygen and substrates;","extracellular matrix matters because cells read their mechanical environment;","nervous, endocrine and immune systems matter because","they determine how the organism adapts to change.","The field brings these levels into one adaptive direction","rather than presenting them as unrelated benefits.","Its final objective is not permanent dependence on stimulation,","but a state that can increasingly sustain itself.","In the language of the underlying architecture, the process approaches completion when","corrective input can be reduced while the organism remains inside","its functional target range.","In everyday terms, the field aims to help the body become better organized","at restoring itself, maintaining what has been restored","and responding to future stress from a stronger baseline.","I allow my body to enter the deepest level of","restoration that is appropriate for me now.","I welcome a process that is intelligent,","coordinated and adaptive, working with my whole system","rather than forcing one isolated part.","My body can prioritize what matters most,","use its resources wisely and","move step by step toward greater stability,","repair and resilience.I allow every level of me to cooperate with this process:","my cells, tissues, organs, circulation, nervous system,","metabolism, immune system and regenerative capacity.","I welcome clearer communication between these layers and","a more coherent direction of recovery.","What no longer needs to be compensated for","can gradually resolve as","stronger and more functional patterns become available.","I give myself permission to restore deeply and progressively.","I allow repair to be followed by consolidation,","and consolidation to become greater autonomy.","I welcome a body that uses energy more efficiently, recovers more completely,","adapts more intelligently and maintains its improvements with increasing ease.","I receive this field as an invitation toward wholeness, regeneration and renewal.","I let the process unfold in the order that serves me best,","with the right intensity for each stage.","I welcome a stronger baseline, greater biological resilience and","a growing sense that my entire system is working together","in one coherent direction."]; 
+
+
+         
+
+
+// ======================================
+// 2. FONT / LIGHT-LANGUAGE MODES (ARROW UP/DOWN OR SWIPE UP/DOWN)
+// ======================================
+let currentFontModeIndex = 2; // 0 = Metatronic, 1 = Sacred Geometry, 2 = Standard Readable Text
+
+const fontModes = [
+    {
+        name: "1. Metatronic Light-Language",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "⍙", B: "⏣", C: "⊏", D: "⟐", E: "⫿", F: "⊩", G: "⎆",
+            H: "⫲", I: "⏐", J: "⏌", K: "⋊", L: "⏋", M: "⩔", N: "⩘",
+            O: "◎", P: "⍁", Q: "⍟", R: "⍾", S: "⩗", T: "⏉", U: "⨆",
+            V: "⩒", W: "⩖", X: "⨉", Y: "⩚", Z: "⩛",
+            "0": "◉", "1": "∣", "2": "⫯", "3": "⫰", "4": "⊞",
+            "5": "⧆", "6": "⎊", "7": "⎉", "8": "⧇", "9": "⎋"
+        }
+    },
+    {
+        name: "2. Sacred Geometry Cipher",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "△", B: "◈", C: "☾", D: "▷", E: "☰", F: "⚯", G: "⍟",
+            H: "⧓", I: "⏐", J: "⟓", K: "⧖", L: "◺", M: "⧊", N: "⟠",
+            O: "❂", P: "◰", Q: "◉", R: "⟞", S: "∽", T: "⊤", U: "⊔",
+            V: "▽", W: "⧍", X: "❖", Y: "⩣", Z: "⧋",
+            "0": "○", "1": "│", "2": "Ⅱ", "3": "Ⅲ", "4": "✛",
+            "5": "⬠", "6": "⬡", "7": "✦", "8": "∞", "9": "✺"
+        }
+    },
+    {
+        name: "3. Standard Readable Text",
+        fontFamily: "Tahoma, Arial, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 1.0,
+        map: null
+    }
+];
+
+function formatDisplayText(str) {
+    const mode = fontModes[currentFontModeIndex];
+    if (!mode.map) return str;
+    return str.toUpperCase().split("").map(ch => mode.map[ch] || ch).join("");
+}
+
+function cycleFontMode(delta) {
+    currentFontModeIndex = (currentFontModeIndex + delta + fontModes.length) % fontModes.length;
+    sphereItems.forEach(item => { item.dirty = true; });
+    renderSphereGPU();
+}
+
+// ======================================
+// 3. 12 UPLIFTING MULTI-SPECTRUM PROGRAMS + HARMONIOUS COLORED TEXT BOXES
+// ======================================
+const defaultProgramSeconds = 151.7037037037037037037037037037;
+
+const programs = [
+    // 1. Root Chakra (Muladhara — Ruby, Crimson, Scarlet & Grounding Amber bars)
+    {
+        name: "1. Root Chakra (Muladhara)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#B71C1C",
+        barColors: ["#B71C1C", "#D50000", "#FF1744", "#E65100", "#8E0000", "#FF5252"],
+        textBgColor: "#3B0014",
+        textColors: ["#FFFFFF", "#FFF59D", "#FFE082", "#FFCDD2", "#FFFF00"]
+    },
+    // 2. Sacral Chakra (Svadhisthana — Tangerine, Coral, Amber & Sunlit Apricot bars)
+    {
+        name: "2. Sacral Chakra (Svadhisthana)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#E65100",
+        barColors: ["#E65100", "#FF6D00", "#FF9100", "#FF3D00", "#FFAB40", "#F57C00"],
+        textBgColor: "#4A1000",
+        textColors: ["#FFFFFF", "#FFFF8D", "#FFF9C4", "#84FFFF", "#FFE0B2"]
+    },
+    // 3. Solar Plexus Chakra (Manipura — Radiant Gold, Saffron, Lemon & Warm Honey bars)
+    {
+        name: "3. Solar Plexus Chakra (Manipura)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#FBC02D",
+        barColors: ["#FBC02D", "#FFD600", "#FFEA00", "#FFC400", "#FFB300", "#FFF176"],
+        textBgColor: "#3D2600",
+        textColors: ["#FFFF00", "#FFFFFF", "#FFF9C4", "#84FFFF", "#FFE57F"]
+    },
+    // 4. Heart Chakra (Anahata — Bio-Emerald, Jade, Spring Lime & Rose-Heart bars)
+    {
+        name: "4. Heart Chakra (Anahata)",
+        duration: 151.7037037037037037037037037037,
+         bg: "#008947",
+        barColors: ["#008947", "#00C853", "#00E676", "#1DE9B6", "#64DD17", "#00BFA5"],
+        textBgColor: "#003B24",
+        textColors: ["#FFFFFF", "#FFFF8D", "#FF80AB", "#B9F6CA", "#FFF9C4"]
+    },
+    // 5. Throat Chakra (Vishuddha — Sky-Cyan, Cerulean, Aqua & Electric Turquoise bars)
+    {
+        name: "5. Throat Chakra (Vishuddha)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#0277BD",
+        barColors: ["#0277BD", "#00B0FF", "#00E5FF", "#2979FF", "#00ACC1", "#40C4FF"],
+        textBgColor: "#002952",
+        textColors: ["#FFFFFF", "#FFFF8D", "#84FFFF", "#E1F5FE", "#FFE57F"]
+    },
+    // 6. Third Eye Chakra (Ajna — Royal Indigo, Ultramarine, Cobalt & Deep Sapphire bars)
+    {
+        name: "6. Third Eye Chakra (Ajna)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#1A237E",
+        barColors: ["#1A237E", "#283593", "#304FFE", "#3949AB", "#536DFE", "#1565C0"],
+        textBgColor: "#0E0847",
+        textColors: ["#FFFFFF", "#84FFFF", "#EA80FC", "#FFFF8D", "#B388FF"]
+    },
+    // 7. Crown Chakra (Sahasrara — Imperial Violet, Amethyst, Orchid & Lotus-White bars)
+    {
+        name: "7. Crown Chakra (Sahasrara)",
+        duration: 151.7037037037037037037037037037,
+         bg: "#6A1B9A",
+        barColors: ["#6A1B9A", "#8E24AA", "#AA00FF", "#D500F9", "#7C4DFF", "#AB47BC"],
+        textBgColor: "#29004D",
+        textColors: ["#FFFFFF", "#FFFF8D", "#F3E5F5", "#84FFFF", "#FFE57F"]
+    }
+
+];
+// ======================================
+// 4. FIXED 24px / 36px PROPORTIONS & GPU DOM POOLING
+// ======================================
+const dnaStepFactors = [0.16180339887, 0.32360679774, 0.48541019661, 0.566311896045, 0.64721359548, 0.80901699435, 0.97082039322];
+
+
+let rowHeight = 36;
+let fontSize = 24;
+let levelCount = 33;
+
+let sphereItems = [];
+let sequenceDirection = 1;
+
+let phase = Math.PI;
+let currentProgramIndex = 0;
+let programRemainingSeconds = 0;
+let timerPaused = false;
+
+let colorIndex = 0;
+let barToggleIndex = 0;
+let stepCounter = 0;
+let previousDirection = -1;
+let lastFrameTime = 0;
+
+// 7.83 Hz SCHUMANN PULSE & WHITE FLASH SETTINGS
+//const schumannHz = 10000;
+//const pulseDepth = 0.4096;
+
+const schumannHz = 39170000;
+const pulseDepth = 0;
+//const schumannHz = 7.83;
+//const pulseDepth = 0.4096;
+
+//const schumannHz = 1.6180339887;
+//const pulseDepth = 0.00390625;
+//const pulseDepth = 0.0031602226341797;
+const flashPeak = 0;
+
+const sphereContainer = document.getElementById("sphere");
+const flashEl = document.getElementById("schumannFlash");
+const domPool = [];
+
+function getPooledNode() {
+    if (domPool.length > 0) {
+        const node = domPool.pop();
+        node.row.style.display = "block";
+        return node;
+    }
+    const row = document.createElement("div");
+    row.className = "sphereRow";
+
+    const track = document.createElement("div");
+    track.className = "sphereTrack";
+
+    const span = document.createElement("span");
+    span.className = "sphereText";
+
+    track.appendChild(span);
+    row.appendChild(track);
+    sphereContainer.appendChild(row);
+
+    return { row, span };
+}
+
+function releasePooledNode(node) {
+    if (!node) return;
+    node.row.style.display = "none";
+    domPool.push(node);
+}
+
+
+function updateResponsiveSizing() {
+ rowHeight = Math.max(27, Math.min(36, Math.round(window.innerHeight / 25)));
+    fontSize = Math.min(24, Math.round(rowHeight * (24 / 36)));
+    levelCount = Math.ceil(window.innerHeight / rowHeight) + 2;
+    sphereItems.forEach(item => { item.dirty = true; });
+}
+
+updateResponsiveSizing();
+window.addEventListener("resize", updateResponsiveSizing);
+
+let toastTimeout = null;
+
+function showProgramToast(label) {
+    const toast = document.getElementById("progToast");
+    if (!toast) return;
+    const prog = programs[currentProgramIndex];
+    toast.style.color = prog.textColors[0] || "#ffffff";
+    toast.style.borderColor = prog.barColors[0] || "rgba(255,255,255,0.45)";
+    toast.textContent = label || (prog.name + (timerPaused ? " [LOCKED]" : " [AUTO]"));
+    toast.style.opacity = "1";
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.style.opacity = "0";
+    }, 1500);
+}
+
+function applyProgram(index) {
+    currentProgramIndex = (index + programs.length) % programs.length;
+    const prog = programs[currentProgramIndex];
+
+    programRemainingSeconds = prog.duration || defaultProgramSeconds;
+    document.body.style.backgroundColor = prog.bg;
+
+    sphereItems.forEach((item, idx) => {
+        item.barColor = prog.barColors[idx % prog.barColors.length];
+        item.textColor = prog.textColors[idx % prog.textColors.length];
+        item.dirty = true;
+    });
+}
+
+function nextIndex(i){ return (i + 1) % numbers.length; }
+function prevIndex(i){ return (i - 1 + numbers.length) % numbers.length; }
+function advanceIndex(i){ return sequenceDirection > 0 ? nextIndex(i) : prevIndex(i); }
+
+function createTopItem(){
+    let newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[0].index);
+    const prog = programs[currentProgramIndex];
+
+    const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+    const textColor = prog.textColors[colorIndex % prog.textColors.length];
+    const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+    // Place flush 1.0 row directly above the current top row so zero black gaps ever appear
+    const startLevel = sphereItems.length === 0 ? -1 : (sphereItems[0].level - 1);
+
+    colorIndex++;
+    barToggleIndex++;
+    stepCounter++;
+
+    sphereItems.unshift({
+        index: newIndex,
+        value: String(numbers[newIndex]),
+        barColor: barColor,
+        textColor: textColor,
+        dnaFactor: dnaFactor,
+        level: -1,
+        node: getPooledNode(),
+        dirty: true
+    });
+}
+
+function renderSphereGPU(){
+    const prog = programs[currentProgramIndex];
+    const activeFont = fontModes[currentFontModeIndex];
+    const scaledFontSize = Math.round(fontSize * (activeFont.fontScale || 1.0));
+
+    for (let i = 0; i < sphereItems.length; i++) {
+        const item = sphereItems[i];
+        const { row, span } = item.node;
+
+        if (item.dirty) {
+            row.style.backgroundColor = item.barColor;
+            row.style.height = rowHeight + "px";
+
+            span.style.backgroundColor = prog.textBgColor;
+            span.style.color = item.textColor;
+            span.style.fontSize = scaledFontSize + "px";
+            span.style.fontFamily = activeFont.fontFamily;
+            span.style.letterSpacing = activeFont.letterSpacing;
+            span.textContent = formatDisplayText(item.value);
+
+            const pct = item.dnaFactor * 100;
+            span.style.left = pct + "%";
+            span.style.transform = "translate3d(-" + pct + "%, -50%, 0)";
+
+            item.dirty = false;
+        }
+
+        const y = -rowHeight / 2 + item.level * rowHeight;
+        row.style.transform = "translate3d(0, " + y + "px, 0)";
+    }
+}
+
+function moveForward(step) {
+    // Prevent single-frame overshoot during high pulse peaks
+    const safeStep = Math.min(0.85, step);
+
+    if (sphereItems.length === 0) {
+        createTopItem();
+    }
+
+    // Advance only the lead row, then lock every following row to exact 1.0 intervals
+    let leadLevel = sphereItems[0].level + safeStep;
+
+    // Spawn new flush top rows if leadLevel crossed 0
+    while (leadLevel > 0) {
+        leadLevel -= 1;
+        createTopItem();
+    }
+
+    // Re-index every row's exact level from leadLevel (zero floating-point drift ever!)
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level = leadLevel + i;
+    }
+
+    // Release rows that scrolled past the bottom edge
+    while (sphereItems.length > 0 && sphereItems[sphereItems.length - 1].level >= levelCount) {
+        releasePooledNode(sphereItems.pop().node);
+    }
+}
+
+function moveBackward(step) {
+    const safeStep = Math.min(0.85, step);
+
+    if (sphereItems.length === 0) {
+        createTopItem();
+    }
+
+    // Move lead row upward, then lock every following row to exact 1.0 intervals
+    let leadLevel = sphereItems[0].level - safeStep;
+
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level = leadLevel + i;
+    }
+
+    // Release rows that scrolled completely past the top edge
+    while (sphereItems.length > 0 && sphereItems[0].level < -1) {
+        releasePooledNode(sphereItems.shift().node);
+    }
+
+    // Spawn new flush bottom rows whenever the bottom row moves above levelCount - 1
+    while (sphereItems.length === 0 || sphereItems[sphereItems.length - 1].level < levelCount - 1) {
+        const prog = programs[currentProgramIndex];
+        const newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[sphereItems.length - 1].index);
+
+        const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+        const textColor = prog.textColors[colorIndex % prog.textColors.length];
+        const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+
+        const bottomLevel = sphereItems.length === 0
+            ? (levelCount - 1)
+            : (sphereItems[sphereItems.length - 1].level + 1);
+
+        colorIndex++;
+        barToggleIndex++;
+        stepCounter++;
+
+        sphereItems.push({
+            index: newIndex,
+            value: String(numbers[newIndex]),
+            barColor: barColor,
+            textColor: textColor,
+            dnaFactor: dnaFactor,
+            level: bottomLevel,
+            node: getPooledNode(),
+            dirty: true
+        });
+    }
+}
+
+// ======================================
+// 528 Hz + OPTIONAL ISOCHRONIC PULSE AUDIO ENGINE
+// ======================================
+let audioCtx = null;
+let carrierOsc = null;
+let pulseGain = null;
+let lfoOsc = null;
+let lfoDepthGain = null;
+let masterGain = null;
+let isAudioPlaying = false;
+
+
+//const carrierHz = 1.6180339887; 
+const carrierHz = 0;
+//const isochronicHz = 1.6180339887;    // Set to 0 for steady continuous 528 Hz tone; set > 0 (e.g., 7.83) for isochronic pulse
+const isochronicHz =  0;
+const isochronicDepth = 0.24; // Pulse depth from 0.0 to 1.0 (0.85 = deep rhythmic pulse, 0.5 = gentle shimmer)
+const audioVolume = 0.0005;     // Master volume (0.05 = soft, 0.15 = louder)
+
+function initAudio528() {
+    if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        const now = audioCtx.currentTime;
+
+        // 1. Main 528 Hz sine carrier
+        carrierOsc = audioCtx.createOscillator();
+        carrierOsc.type = "sine";
+        carrierOsc.frequency.setValueAtTime(carrierHz, now);
+
+        // 2. Isochronic pulse modulation stage
+        pulseGain = audioCtx.createGain();
+
+        if (isochronicHz > 0) {
+            // Oscillates smoothly around a center gain so volume pulses cleanly at isochronicHz
+            const centerLevel = 1.0 - (isochronicDepth * 0.5);
+            pulseGain.gain.setValueAtTime(centerLevel, now);
+
+            lfoOsc = audioCtx.createOscillator();
+            lfoOsc.type = "sine";
+            lfoOsc.frequency.setValueAtTime(isochronicHz, now);
+
+            lfoDepthGain = audioCtx.createGain();
+            lfoDepthGain.gain.setValueAtTime(isochronicDepth * 0.5, now);
+
+            lfoOsc.connect(lfoDepthGain);
+            lfoDepthGain.connect(pulseGain.gain);
+            lfoOsc.start();
+        } else {
+            // isochronicHz === 0 -> Flat unity gain (1.0) for steady, continuous 528 Hz tone
+            pulseGain.gain.setValueAtTime(1.0, now);
+        }
+
+        // 3. Master volume & smooth fade-in/fade-out stage
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+
+        carrierOsc.connect(pulseGain);
+        pulseGain.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        carrierOsc.start();
+    }
+}
+
+async function setAudioState(shouldPlay, showToast = true) {
+    initAudio528();
+
+    if (audioCtx.state === "suspended") {
+        try {
+            await audioCtx.resume();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    if (audioCtx.state !== "running") {
+        return false;
+    }
+
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+
+    if (shouldPlay) {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(audioVolume, now + 0.5);
+        isAudioPlaying = true;
+        if (showToast) showProgramToast("AUDIO: ON");
+    } else {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+        isAudioPlaying = false;
+        if (showToast) showProgramToast("AUDIO: OFF");
+    }
+    return true;
+}
+
+function toggleAudio528() {
+    setAudioState(!isAudioPlaying, true);
+}
+
+// Auto-unlock fallback: if browser blocks sound on load, starts automatically on your very first tap/key
+let userManuallyMuted = false;
+
+function unlockAutoAudio() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+}
+
+document.addEventListener("click", unlockAutoAudio, { once: true });
+document.addEventListener("touchstart", unlockAutoAudio, { once: true });
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "m" && e.key !== "M") {
+        unlockAutoAudio();
+    }
+}, { once: true });
+
+// ======================================
+// 5. MAIN ANIMATION LOOP
+// ======================================
+function loop(timestamp){
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const dt = Math.min(50, timestamp - lastFrameTime);
+    lastFrameTime = timestamp;
+
+    if (!timerPaused) {
+        programRemainingSeconds -= dt / 1000;
+        if (programRemainingSeconds <= 0) {
+            applyProgram(currentProgramIndex + 1);
+        }
+    }
+
+    const frameScale = dt / (1000 / 60);
+    const cycleDuration = 151.7037037037037037037037037037;
+    const deltaPhase = ((1.1851851851851851851851851851852 * Math.PI) / (cycleDuration * 60)) ;
+
+    phase += deltaPhase;
+
+    const wave = Math.sin(phase);
+    const direction = wave >= 0 ? 1 : -1;
+    if(direction !== previousDirection){ sequenceDirection *= -1; }
+    previousDirection = direction;
+
+    const speed = Math.abs(wave);
+    const equivalentInterval = 148.14814814814814814814814814815 - speed * (148.14814814814814814814814814815 - 74.074074074074074074074074074074);
+    const baseStep = (30 / equivalentInterval) ;
+
+
+    const beatWave = Math.sin(2 * Math.PI * schumannHz * (timestamp / 1000));
+    const step = baseStep * (1 + pulseDepth * beatWave);
+
+    // 7.83 Hz upward white photonic shimmer
+    flashEl.style.opacity = Math.max(0, beatWave) * flashPeak;
+
+    if(direction > 0){ moveForward(step); } else { moveBackward(step); }
+
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+}
+
+// ======================================
+// 6. KEYBOARD & 4-WAY MOBILE SWIPE CONTROLS
+// ======================================
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex + 1);
+        showProgramToast();
+    } else if (e.key === "ArrowLeft") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex - 1);
+        showProgramToast();
+    } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cycleFontMode(-1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cycleFontMode(1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.code === "Space") {
+        e.preventDefault();
+        timerPaused = !timerPaused;
+        showProgramToast();
+    }   else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+         userManuallyMuted = isAudioPlaying;
+        toggleAudio528();
+    }
+
+});
+
+
+
+function enterFullscreen() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+}
+  
+let swipeStartX = 0;
+let swipeStartY = 0;
+let isSwiping = false;
+let tapCount = 0;
+let tapTimer = null;
+const swipeThreshold = 35;
+
+window.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }
+}, { passive: false });
+
+window.addEventListener("touchmove", (e) => {
+    if (!isSwiping) return;
+    e.preventDefault();
+}, { passive: false });
+
+window.addEventListener("touchend", (e) => {
+    if (!isSwiping || e.changedTouches.length === 0) return;
+    isSwiping = false;
+
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const dx = endX - swipeStartX;
+    const dy = endY - swipeStartY;
+
+    // 1. Horizontal Swipe -> Change Color Program & Lock
+    if (Math.abs(dx) > swipeThreshold && Math.abs(dx) > Math.abs(dy)) {
+        timerPaused = true;
+        if (dx < 0) {
+            applyProgram(currentProgramIndex + 1);
+        } else {
+            applyProgram(currentProgramIndex - 1);
+        }
+        showProgramToast();
+        return;
+    }
+
+    // 2. Vertical Swipe -> Change Font / Light-Language Mode
+    if (Math.abs(dy) > swipeThreshold && Math.abs(dy) >= Math.abs(dx)) {
+        if (dy < 0) {
+            cycleFontMode(1);
+        } else {
+            cycleFontMode(-1);
+        }
+        showProgramToast(fontModes[currentFontModeIndex].name);
+        return;
+    }
+
+    // 3. Single / Double / Triple Tap Detection
+    if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+        enterFullscreen();
+        tapCount++;
+        clearTimeout(tapTimer);
+
+        if (tapCount === 3) {
+            // Triple-Tap (3 quick taps) -> Toggle 528 Hz Audio ON/OFF
+            tapCount = 0;
+            userManuallyMuted = isAudioPlaying;
+            toggleAudio528();
+        } else {
+            tapTimer = setTimeout(() => {
+                if (tapCount === 2) {
+                    // Double-Tap (2 quick taps) -> Pause/Resume Program Timer
+                    timerPaused = !timerPaused;
+                    showProgramToast();
+                }
+                tapCount = 0;
+            }, 350);
+        }
+    }
+}, { passive: false });
+
+
+window.addEventListener("click", enterFullscreen, { once: true });
+
+window.addEventListener("load", ()=>{
+    keepScreenAwake();
+ setAudioState(true, false);
+    updateResponsiveSizing();
+    applyProgram(0);
+    createTopItem();
+    sphereItems[0].level = levelCount - 1;
+    phase = Math.PI;
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+});
+
+let wakeLock = null;
+
+async function keepScreenAwake() {
+    try {
+        wakeLock = await navigator.wakeLock.request("screen");
+    } catch (err) {}
+}
+
+document.addEventListener("visibilitychange", async () => {
+    if (wakeLock !== null && document.visibilityState === "visible") {
+        await keepScreenAwake();
+    }
+});
+</script>
+
+</body>
+</html>  
